@@ -34,9 +34,9 @@ app.layout = html.Div(className='dashboard-container', children=[
                 dcc.Dropdown(
                     id='filtro-zona',
                     options=[
-                        {'label': 'Centro 🏢', 'value': 'Centro'},
-                        {'label': 'Norte 🧭', 'value': 'Norte'},
-                        {'label': 'Sur 🏔️', 'value': 'Sur'}
+                        {'label': 'Centro', 'value': 'Centro'},
+                        {'label': 'Norte', 'value': 'Norte'},
+                        {'label': 'Sur', 'value': 'Sur'}
                     ],
                     value=['Centro', 'Norte', 'Sur'],
                     multi=True,
@@ -92,14 +92,14 @@ app.layout = html.Div(className='dashboard-container', children=[
         ]),
         
         # Filtros de Tipo de Métrica (Mostrar/Ocultar secciones)
-        html.Div(style={'marginTop': '1.5rem', 'borderTop': '1px solid rgba(255,255,255,0.05)', 'paddingTop': '1rem'}, children=[
-            html.Label("Secciones Visibles del Dashboard:", style={'fontSize': '0.85rem', 'fontWeight': '600', 'color': '#9ca3af', 'textTransform': 'uppercase', 'display': 'block', 'marginBottom': '0.5rem'}),
+        html.Div(style={'marginTop': '1.5rem', 'borderTop': '1px solid #E2E8F0', 'paddingTop': '1rem'}, children=[
+            html.Label("Secciones Visibles del Dashboard:", style={'fontSize': '0.75rem', 'fontWeight': '600', 'color': '#64748B', 'textTransform': 'uppercase', 'display': 'block', 'marginBottom': '0.5rem'}),
             dcc.Checklist(
                 id='filtro-tipo-metrica',
                 options=[
-                    {'label': '📈 Tráfico y Flujo Vehicular', 'value': 'Trafico'},
-                    {'label': '🍃 Calidad del Aire', 'value': 'Aire'},
-                    {'label': '☀️ Clima y Relaciones', 'value': 'Clima'}
+                    {'label': 'Tráfico y Flujo Vehicular', 'value': 'Trafico'},
+                    {'label': 'Calidad del Aire', 'value': 'Aire'},
+                    {'label': 'Clima y Relaciones', 'value': 'Clima'}
                 ],
                 value=['Trafico', 'Aire', 'Clima'],
                 inline=True,
@@ -141,27 +141,27 @@ def style_figure(fig, title):
             'x': 0.5,
             'xanchor': 'center',
             'yanchor': 'top',
-            'font': {'size': 16, 'color': '#ffffff', 'family': 'Outfit'}
+            'font': {'size': 16, 'color': '#0F172A', 'family': 'Outfit'}
         },
         paper_bgcolor='rgba(0,0,0,0)',
         plot_bgcolor='rgba(0,0,0,0)',
-        font={'color': '#9ca3af', 'family': 'Outfit'},
+        font={'color': '#64748B', 'family': 'Outfit'},
         margin={'t': 60, 'r': 25, 'b': 50, 'l': 50},
         xaxis={
-            'gridcolor': 'rgba(255,255,255,0.05)',
-            'zerolinecolor': 'rgba(255,255,255,0.08)',
-            'linecolor': 'rgba(255,255,255,0.08)',
+            'gridcolor': '#E2E8F0',
+            'zerolinecolor': '#E2E8F0',
+            'linecolor': '#E2E8F0',
             'title': {'font': {'size': 12}}
         },
         yaxis={
-            'gridcolor': 'rgba(255,255,255,0.05)',
-            'zerolinecolor': 'rgba(255,255,255,0.08)',
-            'linecolor': 'rgba(255,255,255,0.08)',
+            'gridcolor': '#E2E8F0',
+            'zerolinecolor': '#E2E8F0',
+            'linecolor': '#E2E8F0',
             'title': {'font': {'size': 12}}
         },
         legend={
-            'bgcolor': 'rgba(17, 24, 39, 0.6)',
-            'bordercolor': 'rgba(255, 255, 255, 0.05)',
+            'bgcolor': 'rgba(255, 255, 255, 0.8)',
+            'bordercolor': '#E2E8F0',
             'borderwidth': 1
         }
     )
@@ -286,9 +286,9 @@ def update_graphs(n, zonas_seleccionadas, metrica, rango_tiempo, nivel_congestio
 
     # 1. Gráfico temporal de tráfico (vehículos vs tiempo)
     fig_tiempo = px.line(df_trafico_f, x='timestamp', y='vehiculos', color='zona',
-                         color_discrete_map={'Centro': '#60a5fa', 'Norte': '#34d399', 'Sur': '#fbbf24'},
+                         color_discrete_map={'Centro': '#264653', 'Norte': '#2A9D8F', 'Sur': '#E9C46A'},
                          labels={'timestamp': 'Tiempo', 'vehiculos': 'Volumen de Vehículos', 'zona': 'Zona'},
-                         template="plotly_dark")
+                         template="plotly_white")
     fig_tiempo = style_figure(fig_tiempo, 'Tráfico a lo largo del tiempo')
 
     # 2. Scatter: Contaminación vs Tráfico
@@ -296,9 +296,9 @@ def update_graphs(n, zonas_seleccionadas, metrica, rango_tiempo, nivel_congestio
         fig_aire = style_figure(px.scatter(title="Alineando timestamps..."), f'{metrica.upper()} vs Volumen de Vehículos')
     else:
         fig_aire = px.scatter(df_merge_aire, x='vehiculos', y=metrica, color='zona',
-                              color_discrete_map={'Centro': '#60a5fa', 'Norte': '#34d399', 'Sur': '#fbbf24'},
+                              color_discrete_map={'Centro': '#264653', 'Norte': '#2A9D8F', 'Sur': '#E9C46A'},
                               labels={'vehiculos': 'Volumen de Vehículos', metrica: metrica.upper(), 'zona': 'Zona'},
-                              template="plotly_dark")
+                              template="plotly_white")
         fig_aire = style_figure(fig_aire, f'{metrica.upper()} vs Volumen de Vehículos')
 
     # 3. Scatter: Clima vs Tráfico
@@ -306,9 +306,9 @@ def update_graphs(n, zonas_seleccionadas, metrica, rango_tiempo, nivel_congestio
         fig_clima = style_figure(px.scatter(title="Alineando timestamps..."), 'Temperatura vs Volumen de Vehículos')
     else:
         fig_clima = px.scatter(df_merge_clima, x='temperatura', y='vehiculos', color='zona',
-                               color_discrete_map={'Centro': '#60a5fa', 'Norte': '#34d399', 'Sur': '#fbbf24'},
+                               color_discrete_map={'Centro': '#264653', 'Norte': '#2A9D8F', 'Sur': '#E9C46A'},
                                labels={'temperatura': 'Temperatura (°C)', 'vehiculos': 'Volumen de Vehículos', 'zona': 'Zona'},
-                               template="plotly_dark")
+                               template="plotly_white")
         fig_clima = style_figure(fig_clima, 'Temperatura vs Volumen de Vehículos')
 
     # Calcular Métricas KPI
